@@ -34,7 +34,8 @@ export function resolveAxisDomain(records: readonly Delivery[], axis: AxisConfig
   }
 }
 
-const scaleFor = (d: AxisDomain) =>
+/** World-space scale of an axis domain onto `[-SCENE_HALF, SCENE_HALF]`, clamped. */
+export const scaleFor = (d: AxisDomain) =>
   createScale([d.min, d.max], [-SCENE_HALF, SCENE_HALF], { clampOutput: true, type: d.scale })
 
 /**

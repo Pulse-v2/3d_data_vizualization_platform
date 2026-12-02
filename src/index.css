@@ -131,6 +131,10 @@
   html {
     @apply font-sans;
   }
+  /* Native scrollbars and form controls follow the (dark-only) theme. */
+  html.dark {
+    color-scheme: dark;
+  }
 }
 @layer base {
   html,
@@ -167,5 +171,18 @@
       grid-template-rows: minmax(28rem, 1fr) auto;
       min-height: calc(100dvh - 3.5rem);
     }
+  }
+}
+
+/* Honour the OS "reduce motion" setting for every CSS animation and transition (the 3D
+   view checks the same media query for its own transitions). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
   }
 }

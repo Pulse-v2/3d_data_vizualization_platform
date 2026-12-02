@@ -1,4 +1,4 @@
-import { generateDeliveries } from '@/data/generateDeliveries'
+import { generateInWorker } from '@/data/generateInWorker'
 import type {
   Dataset,
   DatasetAdapter,
@@ -17,10 +17,8 @@ const logisticsAdapter: DatasetAdapter<Delivery> = {
   label: 'Logistics',
   description: 'European delivery operations: routes, vehicles, timing and pricing.',
   available: true,
-  async load({ size, seed }) {
-    // Yield once so loading UI can paint before the synchronous generation work.
-    await new Promise((resolve) => setTimeout(resolve, 0))
-    return generateDeliveries(size, seed)
+  load({ size, seed }) {
+    return generateInWorker(size, seed)
   },
 }
 

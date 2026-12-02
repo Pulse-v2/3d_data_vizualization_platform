@@ -1,7 +1,4 @@
-import { SearchIcon, SettingsIcon } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import {
   Select,
   SelectContent,
@@ -10,6 +7,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { DATASET_IDS, type DatasetId } from '@/domain/dataset'
+import { DeliverySearch } from '@/features/search/components/DeliverySearch'
+import { ShortcutsDialog } from '@/features/shortcuts/components/ShortcutsDialog'
 import { DATASET_ADAPTERS } from '@/services/datasetService'
 import { useDatasetStore } from '@/store/datasetStore'
 import { Logo } from './Logo'
@@ -22,13 +21,20 @@ export function AppHeader() {
   const load = useDatasetStore((s) => s.load)
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b px-4">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b px-3 sm:gap-3 sm:px-4">
+      <a
+        href="#main"
+        className="sr-only rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+      >
+        Skip to content
+      </a>
       <Link
         to="/"
         className="flex items-center gap-2 rounded-md font-semibold tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         <Logo />
         <span className="hidden sm:inline">VizSpace</span>
+        <span className="sr-only sm:hidden">VizSpace home</span>
       </Link>
 
       <Select
@@ -37,7 +43,7 @@ export function AppHeader() {
           if (isDatasetId(value)) void load({ datasetId: value })
         }}
       >
-        <SelectTrigger size="sm" aria-label="Dataset" className="min-w-32">
+        <SelectTrigger size="sm" aria-label="Dataset" className="shrink-0 sm:min-w-32">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -50,21 +56,11 @@ export function AppHeader() {
         </SelectContent>
       </Select>
 
-      <div className="relative ml-auto w-full max-w-xs">
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          type="search"
-          placeholder="Search deliveries…"
-          aria-label="Search deliveries"
-          className="h-8 pl-8"
-          disabled
-          title="Search is not implemented yet"
-        />
+      <div className="ml-auto flex min-w-0 flex-1 justify-end sm:max-w-xs">
+        <DeliverySearch />
       </div>
 
-      <Button variant="ghost" size="icon-sm" aria-label="Settings" disabled>
-        <SettingsIcon />
-      </Button>
+      <ShortcutsDialog />
     </header>
   )
 }
