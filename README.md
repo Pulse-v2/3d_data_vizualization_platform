@@ -9,7 +9,7 @@ Up to 100,000 records, one draw call, custom GLSL shaders, GPU picking, clusteri
 detail, and 2D charts that follow the same filters — built with React, TypeScript and Three.js
 from [PROJECT_SPEC.md](PROJECT_SPEC.md), all 13 phases.
 
-**Live demo:** _link added after the first Vercel deployment._
+**Live demo:** [3d-data-vizualization-platform.vercel.app](https://3d-data-vizualization-platform.vercel.app/)
 
 ![The dashboard: filters, 10,000 deliveries as a 3D point cloud grouped by status, and the details panel](docs/screenshots/dashboard.webp)
 
